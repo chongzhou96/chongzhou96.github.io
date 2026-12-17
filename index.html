@@ -1,576 +1,424 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
-<!-- Meta tags for search engines to crawl -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="robots" content="index,follow">
-<!-- Set meta description -->
-<meta name="description" content="I am a Ph.D. student at the MMLab@NTU (2021-now). Previously, I completed my Master's degree from UC Davis (2018-2020) advised by Prof. Yong Jae Lee, and my Bachelor's degree from Nankai University (2014-2018) advised by Prof. Ming-Ming Cheng. I have also spent a year at the Tencent Youtu Lab working as a research intern (2020-2021)."/>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chong Zhou is a Senior Research Scientist at Meta working on efficient foundation models for computer vision. Explore publications, code, and demos.">
 
 <link rel="author" href="https://chongzhou96.github.io/">
 <meta name="google-site-verification" content="QPcb2tZbayI4tuBQic5KL5NDabO6nRvQqqFMPwZfG0U" />
 
-	<title>Chong Zhou's Homepage</title>
-	<style>
 
-@media screen and (max-device-width: 480px){
-  body{
-    -webkit-text-size-adjust: none;
-  }
+<title>Chong Zhou 周冲 · Senior Research Scientist at Meta</title>
+<style>
+:root { --ink:#162136; --blue:#244fca; --line:#dde2eb; --muted:#526078; }
+* { box-sizing:border-box }
+body { margin:auto; width:min(100% - 48px,1000px); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#fcfcfb }
+a { color:var(--blue); text-decoration:none }
+a:hover { text-decoration:underline; text-underline-offset:4px }
+header,nav,.social,.links,.heading,footer { display:flex; align-items:center; gap:24px; flex-wrap:wrap }
+header,footer,.heading { justify-content:space-between }
+header,footer { padding:23px 0; font-size:14px; font-weight:500 }
+header { border-bottom:1px solid var(--line) }
+nav a,h3 a { color:inherit }
+.brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; letter-spacing:normal; color:inherit }
+.hero { display:grid; grid-template-columns:1fr 29%; align-items:center; gap:8%; padding:76px 0 82px }
+.photo { position:relative; margin:0 16px 16px 0 }
+.photo:before { content:""; position:absolute; inset:22% -17px -17px 22%; background:radial-gradient(#809df4 1.3px,transparent 1.5px) 0 0/9px 9px; z-index:-1 }
+.photo img { display:block; width:100%; border-radius:22px }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:clamp(44px,6vw,72px); letter-spacing:normal; word-spacing:.04em; line-height:1.12 }
+h1 span { font-size:.42em; margin-left:.2em; letter-spacing:.09em; font-weight:400; color:var(--muted); white-space:nowrap; vertical-align:middle }
+.role { color:var(--blue); font-weight:550; font-size:19px; margin:10px 0 20px }
+.intro { font-size:18px; color:#39465b; max-width:56ch }
+.social { margin-top:26px; gap:12px 20px; font-size:14px; font-weight:550 }
+.social a:after,.links a:after { content:" ↗"; font-size:.86em }
+section { scroll-margin-top:20px }
+.heading { padding-bottom:19px; gap:12px }
+h2 { font-size:32px; line-height:1.25; letter-spacing:-.045em }
+select { font:inherit; font-size:14px; padding:8px 12px; color:inherit; border:1px solid #ccd4e1; border-radius:8px; background:white; cursor:pointer }
+article { display:grid; grid-template-columns:max(220px, 26%) minmax(0, 1fr); gap:36px; align-items:center; border-top:1px solid var(--line); padding:30px 0 }
+[hidden] { display:none }
+.figure { display:grid; place-items:center; aspect-ratio:1.78; background:white; border:1px solid var(--line); border-radius:12px; overflow:hidden }
+.figure { position:relative; cursor:zoom-in }
+.figure svg { width:100%; background:#f1f5ff; fill:var(--ink); text-anchor:middle; font-weight:600 }
+.figure::after { content:"⤢"; position:absolute; top:3px; right:3px; background:#ffffffed; border-radius:6px; font:16px/21px Arial; text-align:center; width:21px; color:var(--ink) }
+.figure:hover { border-color:var(--blue) }
+dialog { width:fit-content; max-width:96vw; max-height:94dvh; padding:12px; border:0; border-radius:12px }
+dialog::backdrop { background:#10192bc9 }
+dialog .viewport { overflow:auto; max-height:74dvh; max-width:min(90vw,1400px); margin:auto; overscroll-behavior:contain }
+dialog video:not([hidden]) { display:block; width:min(90vw, 1400px); max-height:70dvh; background:black }
+dialog img:not([hidden]) { display:block; margin:auto; width:auto; height:auto; max-width:min(90vw,1400px); max-height:74dvh }
+dialog.can-zoom img { cursor:zoom-in }
+dialog.zoomed img { max-width:none; max-height:none; cursor:zoom-out }
+dialog form { gap:10px; flex-wrap:wrap; font-size:14px }
+#architectures { margin-bottom:12px; font-size:14px; text-align:center }
+#architectures button { margin:2px }
+#architectures button[aria-pressed="false"], dialog #zoom { background:#eff3ff; color:var(--blue) }
+dialog form { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px }
+dialog button { cursor:pointer; font:inherit; border:0; padding:6px 14px; border-radius:6px; color:white; background:var(--blue) }
+.venue { font:600 13px/1.4 ui-monospace,monospace; color:var(--blue); letter-spacing:.02em }
+h3 { font-size:21px; letter-spacing:-.025em; line-height:1.28; margin:7px 0 }
+article p,.job,.education,footer { color:var(--muted); font-size:15px }
+article p+p { margin-top:5px }
+article .tldr { margin-top:9px; color:var(--ink); font:17px/1.45 Georgia,serif }
+.tldr span { color:var(--blue); font:600 12px/1.4 ui-monospace,monospace; letter-spacing:.03em; margin-right:5px }
+b,strong { color:var(--ink) }
+.links { gap:6px 18px; font-size:14px; font-weight:550; margin-top:12px }
+#experience { margin:54px 0 }
+.job { display:grid; grid-template-columns:1fr 1fr 11em; gap:12px; border-bottom:1px solid var(--line); padding:18px 0 }
+.education { max-width:80ch; margin:18px 0 60px; font-size:16px }
+footer { border-top:1px solid var(--line) }
+@media(max-width:760px){
+ body { width:calc(100% - 36px) }
+ .hero { grid-template-columns:1fr; gap:22px; padding:36px 0 46px }
+ .photo { grid-row:1; width:140px }
+ .intro { font-size:16px }
+ .role { font-size:16px; margin:8px 0 14px }
+ .social { gap:13px; font-size:13px }
+ nav { gap:14px }
+ header { font-size:13px; gap:10px }
+ h2 { font-size:25px }
+ article { grid-template-columns:1fr; gap:20px }
+ .figure { width:min(100%,340px) }
+ .job { grid-template-columns:1fr; gap:2px }
 }
-p { font-size : 16px; }
-h1 { font-size : 34px; margin : 0; padding : 0; }
-h2 { font-size : 20px; margin : 0; padding : 0; }
-h3 { font-size : 18px; margin : 8; padding : 0; }
-body { padding : 0; font-family : Arial; font-size : 16px; background-color : #fff; }
-.title { width : 650px; margin : 20px auto; }
-.container { width : 750px; margin : 20px auto; border-radius: 10px;  background-color : #fff; padding : 20px;  clear:both;}
-#bio {
-    padding-top : 30px;
-}
-#me { border : 0 solid black; margin-bottom : 50px; border-radius : 10px; }
-#sidebar { margin-left : 25px; border : 0 solid black; float : right; margin-bottom : 0;}
-a { text-decoration : none; }
-a:hover { text-decoration : underline; }
-a, a:visited { color : #0050e7; }
-.publogo { width: 100 px; margin-right : 20px; float : left; border : 0;}
-.publication { clear : left; padding-bottom : 0px; }
-.publication p { height : 100px; padding-top : 5px;}
-.publication strong a { color : #0000A0; }
-.publication .links { position : relative; top : 15px }
-.publication .links a { margin-right : 20px; }
-.codelogo { margin-right : 10px; float : left; border : 0;}
-.code { clear : left; padding-bottom : 10px; vertical-align :middle;}
-.code .download a { display : block; margin : 0 15px; float : left;}
-.code strong a { color : #000; }
-.external a { margin : 0 10px; }
-.external a.first { margin : 0 10px 0 0; }
-	</style>
-	<script async="" src="./homepage_files/analytics.js"></script>
+@media(max-width:420px){ .brand span { display:none } h1 { font-size:clamp(32px,10vw,40px) } }
+</style>
+<script async src="./homepage_files/analytics.js"></script>
 </head>
-
-<body>
-	<div class="title">
-		<div id="sidebar"><img src="./homepage_files/me.jpg" vspace="50 px" width="300 px" id="me" itemprop="photo"></div>
-		<div id="bio">
-
-            <br>
-
-			<h1>
-				<span itemprop="name">Chong Zhou <font size="5">周冲</font> </span>
-			</h1>
-
-            <br>
-
-			<p style="line-height:23px;">
-				Research Scientist
-                <br>
-                <br>
-                Meta Reality Labs
-                <br>
-                <br>
-                Email: chongzhou1024 at gmail.com
-                <br>
-			</p>
-
-            <br>
-
-            <p class="external">
-                <a href="https://scholar.google.com/citations?user=1mCYe_oAAAAJ&hl=en&oi=sra" class="first">Google Scholar</a>
+<body id="top">
+<header>
+  <a class="brand" href="#top" aria-label="Chong Zhou home"><svg width="28" height="28" viewBox="0 0 28 28" fill="#244fca" aria-hidden="true"><path d="M0 14A14 14 0 0 1 14 0v14H0Zm0 0h14v14A14 14 0 0 1 0 14Zm14 14V14h14Z"/><circle cx="22" cy="6" r="6"/></svg><span>Chong Zhou</span></a>
+  <nav><a href="#research">Research</a><a href="#experience">Experience</a><a href="#education">Education</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <h1>Chong Zhou <span lang="zh">周冲</span></h1>
+    <p class="role">Senior Research Scientist at Meta</p>
+    <p class="intro">I work on efficient foundation models for computer vision. My recent research explores how models can understand long videos, reason about visual evidence, and track objects on mobile devices.</p>
+    <div class="social">
+      <a href="https://scholar.google.com/citations?user=1mCYe_oAAAAJ&hl=en&oi=sra">Google Scholar</a>
                 <a href="https://github.com/chongzhou96">GitHub</a>
                 <a href="https://www.linkedin.com/in/chong-zhou-bbb3421b3/">LinkedIn</a>
-            </p>
-		</div>
-	</div>
-
-	<div class="container">
-		<h2>Short Bio</h2>
-		<p>
-            I'm a research scientist at Meta Reality Labs working on efficient foundation models.
-            <br>
-            <br>
-			I completed my Ph.D. at the <a href="https://www.mmlab-ntu.com/">MMLab@NTU</a> advised by Prof. <a href="https://www.mmlab-ntu.com/person/ccloy/">Chen Change Loy</a> and Prof. <a href="https://daibo.info/">Bo Dai</a> (2021-2025). Previously, I completed my Master's degree from <a href="https://www.ucdavis.edu/">UC Davis</a> advised by Prof. <a href="https://web.cs.ucdavis.edu/~yjlee/">Yong Jae Lee</a> (2018-2020), and my Bachelor's degree from <a href="https://en.nankai.edu.cn/">Nankai University</a> advised by Prof. <a href="https://mmcheng.net/cmm/">Ming-Ming Cheng</a> (2014-2018).
-	        <br>
-            <br>
-	        I am broadly interested in computer vision and related problems in machine learning. My previous research focuses on instance segmentation and object detection. Currently, I'm particularly interested in foundation model optimization.
-		</p>
-	</div>
-
-    <!-- <div class="container">
-        <h2>News</h2>
-        <p>
-        [2022-07] 2 papers accepted to ECCV 2022 (1 oral).
-        <br>
-        <br>
-        [2021-01] Our pedestrian detection method, <a href="https://github.com/TencentYoutuResearch/PedestrianDetection-NohNMS">NOH-NMS</a>, won the first place at the  <a href="http://competition.baai.ac.cn/c/34/rank/timeline/68?sourceType=public">CrowdHuman Challenge, 2020</a>.
-        <br>
-        <br>
-        [2020-10] YOLACT is integrated into <a href="https://github.com/open-mmlab/mmdetection/blob/master/configs/yolact/README.md">mmdetection</a>.
-        <br>
-        <br>
-        [2020-07] 1 paper accepted to TPAMI 2020 and 1 paper accepted to ACM Multimedia 2020.
-        <br>
-        <br>
-        [2019-10] Our real-time instance segmentation method, <a href="https://github.com/dbolya/yolact">YOLACT</a>, won the "most innovative award" at the <a href="http://cocodataset.org/workshop/coco-mapillary-iccv-2019.html">COCO Object Detection Challenge, ICCV 2019</a>.
-        <br>
-        <br>
-        [2019-07] 1 paper accepted to ICCV 2019 as oral presentation.
-        </p>
-    </div> -->
-
-    <!-- <div class="container">
-		<h2>Preprints</h2>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/unify_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                    <a href="https://arxiv.org/abs/2309.10713">Interpret Vision Transformers as ConvNets with Dynamic Convolutions</a>
-                </strong>
-                <br>
-                <br>
-                <b>Chong Zhou</b>, Chen Change Loy, Bo Dai.
-                <br>
-                <em> arXiv preprint, 2023 </em>
-                <br>
-                <span class="links">
-                    <a href="https://arxiv.org/abs/2309.10713">arXiv</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-    </div> -->
-
-	<div class="container">
-		<h2>Publications</h2>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/tempo_logo.gif" class="publogo" width="200 px">
-            <p>
-                <strong>
-                   <a href="https://arxiv.org/abs/2604.08120">Small Vision-Language Models are Smart Compressors for Long Video Understanding</a>
-                </strong>
-                <br>
-                <br>
-                Junjie Fei, Jun Chen, Zechun Liu, Yunyang Xiong, <b>Chong Zhou</b>, et al.
-                <br>
-                <em>European Conference on Computer Vision (ECCV), 2026 </em>
-                <br>
-                <span class="links">
-                     <a href="https://arxiv.org/abs/2604.08120">arXiv</a>
-                     <a href="https://github.com/FeiElysia/Tempo">Code</a>
-                     <a href="https://huggingface.co/spaces/Vision-CAIR/Tempo">Demo</a>
-                     <a href="https://feielysia.github.io/tempo-page/">Project Page</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/dtrpo_logo.gif" class="publogo" width="200 px">
-            <p>
-                <strong>
-                   <a href="https://arxiv.org/abs/2603.18806">dTRPO: Trajectory Reduction in Policy Optimization of Diffusion Large Language Models</a>
-                </strong>
-                <br>
-                <br>
-                Wenxuan Zhang, Lemeng Wu, Changsheng Zhao, Ernie Chang, et al.
-                <br>
-                <em>International Conference on Machine Learning (ICML), 2026 </em>
-                <br>
-                <span class="links">
-                     <a href="https://arxiv.org/abs/2603.18806">arXiv</a>
-                     <a href="https://github.com/facebookresearch/dllm_post_training">Code</a>
-                     <a href="https://wx-zhang.github.io/dtrpo-web/">Project Page</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/video_auto_r1_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                   <a href="https://arxiv.org/abs/2601.05175">VideoAuto-R1: Video Auto Reasoning via Thinking Once, Answering Twice</a>
-                </strong>
-                <br>
-                <br>
-                Shuming Liu, Bernard Ghanem, Vikas Chandra, Yunyang Xiong, et al.
-                <br>
-                <em>Conference on Computer Vision and Pattern Recognition (CVPR), 2026 </em>
-                <br>
-                <span class="links">
-                     <a href="https://arxiv.org/abs/2601.05175">arXiv</a>
-                     <a href="https://github.com/IVUL-KAUST/VideoAuto-R1">Code</a>
-                     <a href="https://huggingface.co/spaces/sming256/VideoAuto-R1_Demo">Demo</a>
-                     <a href="https://ivul-kaust.github.io/projects/videoauto-r1/">Project Page</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/distill_register_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                    <a href="https://arxiv.org/abs/2505.21501">Vision Transformers with Self-Distilled Registers</a>
-                </strong>
-                <br>
-                <br>
-                Yinjie Chen*, Zipeng Yan*, <b>Chong Zhou</b>, Bo Dai, Andrew F. Luo.
-                <br>(*equal contribution)
-                <br>
-                <em>Advances in Neural Information Processing Systems (NeurIPS), 2025 <font color="#e86e14">(Spotlight)</font> </em>
-                <br>
-                <span class="links">
-                    <a href="https://arxiv.org/abs/2505.21501">arXiv</a>
-                    <!-- <a href="https://www.mmlab-ntu.com/project/maskclip/index.html">Project Page</a> -->
-                    <!-- <a href="https://github.com/chongzhou96/MaskCLIP">Code</a> -->
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/edgetam_logo.gif" class="publogo" width="200 px">
-            <p>
-                <strong>
-                   <a href="https://arxiv.org/abs/2501.07256">EdgeTAM: On-Device Track Anything Model</a>
-                </strong>
-                <br>
-                <br>
-                <b>Chong Zhou</b>, Chenchen Zhu, Yunyang Xiong, Bo Dai, Chen Change Loy, Vikas Chandra, Bilge Soran, et al.
-                <br>
-                <em>Conference on Computer Vision and Pattern Recognition (CVPR), 2025 </em>
-                <br>
-                <span class="links">
-                     <a href="https://arxiv.org/abs/2501.07256">arXiv</a>
-                     <a href="https://github.com/facebookresearch/EdgeTAM">Code</a>
-                     <a href="https://huggingface.co/spaces/facebook/EdgeTAM">Demo</a>
-                     <!-- <a href="https://mmlab-ntu.github.io/project/edgesam/">Project Page</a>
-                     <a href="https://www.youtube.com/watch?v=YYsEQ2vleiE">Video</a> -->
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/efficienttam_logo.gif" class="publogo" width="200 px">
-            <p>
-                <strong>
-                   <a href="https://arxiv.org/abs/2411.18933">Efficient Track Anything</a>
-                </strong>
-                <br>
-                <br>
-                Yunyang Xiong, <b>Chong Zhou</b>, Raghuraman Krishnamoorthi, Bilge Soran, Vikas Chandra, et al.
-                <br>
-                <em>International Conference on Computer Vision (ICCV), 2025 </em>
-                <br>
-                <span class="links">
-                     <a href="https://arxiv.org/abs/2411.18933">arXiv</a>
-                     <a href="https://yformer.github.io/efficient-track-anything/">Project Page</a>
-                     <a href="https://github.com/yformer/EfficientTAM">Code</a>
-                     <a href=https://www.youtube.com/watch?v=SsuDcx4ZiVQ">Video</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/edgesam_logo.jpeg" class="publogo" width="200 px">
-            <p>
-                <strong>
-                   <a href="https://arxiv.org/abs/2312.06660">EdgeSAM: Prompt-In-the-Loop Distillation for On-Device Deployment of SAM</a>
-                </strong>
-                <br>
-                <br>
-                <b>Chong Zhou</b>, Xiangtai Li, Chen Change Loy*, Bo Dai.
-                <br>(*corresponding author)
-                <br>
-                <em> International Journal of Computer Vision (IJCV), 2025 </em>
-                <br>
-                <span class="links">
-                     <a href="https://arxiv.org/abs/2312.06660">arXiv</a>
-                     <a href="https://mmlab-ntu.github.io/project/edgesam/">Project Page</a>
-                     <a href="https://github.com/chongzhou96/EdgeSAM">Code</a>
-                     <a href="https://huggingface.co/spaces/chongzhou/EdgeSAM">Demo</a>
-                     <a href="https://www.youtube.com/watch?v=YYsEQ2vleiE">Video</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/ovsam_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                   <a href="https://arxiv.org/abs/2401.02955">Open-Vocabulary SAM: Segment and Recognize Twenty-thousand Classes Interactively</a>
-                </strong>
-                <br>
-                <br>
-                Haobo Yuan, Xiangtai Li, <b>Chong Zhou</b>, Yining Li, Kai Chen, Chen Change Loy.
-                <br>
-                <em>European Conference on Computer Vision (ECCV), 2024</em>
-                <br>
-                <span class="links">
-                     <a href="https://arxiv.org/abs/2401.02955">arXiv</a>
-                     <a href="https://www.mmlab-ntu.com/project/ovsam/">Project Page</a>
-                     <a href="https://github.com/HarborYuan/ovsam">Code</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/unify_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                    <a href="https://arxiv.org/abs/2309.10713">Interpret Vision Transformers as ConvNets with Dynamic Convolutions</a>
-                </strong>
-                <br>
-                <br>
-                <b>Chong Zhou</b>, Chen Change Loy, Bo Dai.
-                <br>
-                <em> arXiv preprint, 2023 </em>
-                <br>
-                <span class="links">
-                    <a href="https://arxiv.org/abs/2309.10713">arXiv</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/rubik_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                    <a href="https://openreview.net/pdf?id=hOOOvOMok5">Rubik's Cube: High-Order Channel Interactions with a Hierarchical Receptive Field</a>
-                </strong>
-                <br>
-                <br>
-                Naishan Zheng, Man Zhou, <b>Chong Zhou</b>, Chen Change Loy.
-                <br>
-                <em>Advances in Neural Information Processing Systems (NeurIPS), 2023</em>
-                <!-- <em> arXiv preprint, 2021 </em> -->
-                <br>
-                <span class="links">
-                    <a href="https://openreview.net/pdf?id=hOOOvOMok5">PDF</a>
-                    <a href="https://github.com/zheng980629/RubikCube">Code</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/maskclip_logo.jpg" class="publogo" width="200 px">
-            <p>
-                <strong>
-                    <a href="https://arxiv.org/abs/2112.01071">Extract Free Dense Labels from CLIP</a>
-                </strong>
-                <br>
-                <br>
-                <b>Chong Zhou</b>, Chen Change Loy, Bo Dai.
-                <br>
-                <em>European Conference on Computer Vision (ECCV), 2022 <font color="#e86e14">(Oral)</font> </em>
-                <!-- <em> arXiv preprint, 2021 </em> -->
-                <br>
-                <span class="links">
-                    <a href="https://arxiv.org/abs/2112.01071">arXiv</a>
-                    <a href="https://www.mmlab-ntu.com/project/maskclip/index.html">Project Page</a>
-                    <a href="https://github.com/chongzhou96/MaskCLIP">Code</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/pacnet_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                    <a href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136940602.pdf">PAC-Net: Highlight Your Video via History Preference Modeling</a>
-                </strong>
-                <br>
-                <br>
-                Hang Wang, Penghao Zhou, <b>Chong Zhou</b>, Zhao Zhang, Xing Sun.
-                <br>
-                <em>European Conference on Computer Vision (ECCV), 2022 </em>
-                <!-- <em> arXiv preprint, 2021 </em> -->
-                <br>
-                <span class="links">
-                    <a href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136940602.pdf">PDF</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <!-- <h3>2021</h3> -->
-        <div class="publication">
-            <img src="./homepage_files/noh_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                    <a href="https://arxiv.org/abs/2007.13376">NON-NMS: Improving Pedestrian Detection by Nearby Objects Hallucination</a>
-                </strong>
-                <br>
-                <br>
-                Penghao Zhou, <b>Chong Zhou</b>, Pai Peng, Junlong Du, Xing Sun, <br>Xiaowei Guo, Feiyue Huang.
-                <br>
-                <!-- <em>Computer Vision and Pattern Recognition (CVPR), 2021 <font color="#e86e14">(Oral)</font> </em> -->
-                <em> ACM International Conference on Multimedia (ACM MM), 2020 </em>
-                <br>
-                <em>First Place, <a href="http://competition.baai.ac.cn/c/34/rank/timeline/68?sourceType=public">CrowdHuman Challenge, 2020</a></em>
-                <br>
-                <span class="links">
-                    <a href="https://arxiv.org/abs/2007.13376">arXiv</a>
-                    <!-- <a href="https://yinanhe.github.io/projects/forgerynet.html">Project Page</a> -->
-                    <a href="https://github.com/TencentYoutuResearch/PedestrianDetection-NohNMS">Code</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/yolact++_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                    <a href="https://arxiv.org/abs/1912.06218">YOLACT++: Better Real-time Instance Segmentation</a>
-                </strong>
-                <br>
-                <br>
-                Daniel Bolya*,  <b>Chong Zhou*</b>, Fanyi Xiao, Yong Jae Lee.
-                <br>(*equal contribution)
-                <br>
-                <!-- <em>Computer Vision and Pattern Recognition (CVPR), 2021 <font color="#e86e14">(Oral)</font> </em> -->
-                <em> Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2020 </em>
-                <br>
-                <span class="links">
-                    <a href="https://arxiv.org/abs/1912.06218">arXiv</a>
-                    <!-- <a href="https://yinanhe.github.io/projects/forgerynet.html">Project Page</a> -->
-                    <a href="https://github.com/dbolya/yolact">Code</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/yolact_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                    <a href="https://arxiv.org/abs/1904.02689">YOLACT: Real-time Instance Segmentation</a>
-                </strong>
-                <br>
-                <br>
-                Daniel Bolya,  <b>Chong Zhou</b>, Fanyi Xiao, Yong Jae Lee.
-                <br>
-                <!-- <em>Computer Vision and Pattern Recognition (CVPR), 2021 <font color="#e86e14">(Oral)</font> </em> -->
-                <em> International Conference on Computer Vision (ICCV), 2019 <font color="#e86e14">(Oral)</font> </em>
-                <br>
-                <em>Most Innovative Award, <a href="http://cocodataset.org/workshop/coco-mapillary-iccv-2019.html">COCO Object Detection Challenge, 2019</a></em>
-                <br>
-                <span class="links">
-                    <a href="https://arxiv.org/abs/1904.02689">arXiv</a>
-                    <!-- <a href="https://yinanhe.github.io/projects/forgerynet.html">Project Page</a> -->
-                    <a href="https://github.com/dbolya/yolact">Code</a>
-                </span>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
     </div>
+  </div>
+  <div class="photo"><img src="./homepage_files/me.jpg" alt="Chong Zhou"></div>
+</section>
+<section id="research">
+  <div class="heading"><h2>Research</h2><select hidden aria-label="Filter research by year"><option value="">All years</option></select></div>
+<article data-year="2027">
+  <a class="figure" href="./homepage_files/hd/avtr-method.png" data-extra="./homepage_files/avtr_teaser.jpg" data-label="Teaser" aria-label="View method figure for AVTR: Adaptive Multimodal Reasoning with Visual Imagination"><svg viewBox="0 0 256 144" aria-hidden="true"><path d="M29 58q19 -24 38 0q-19 24 -38 0Z" fill="none" stroke="#315bd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="58" r="6" fill="#315bd8"/><path d="M110 48h28m-28 10h20m-20 10h26" fill="none" stroke="#008575" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M177 44q19 -24 38 0q-19 24 -38 0Z" fill="none" stroke="#315bd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="44" r="6" fill="#315bd8"/><path d="M182 66h28m-28 10h20m-20 10h26" fill="none" stroke="#008575" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 37v42M158 37v42" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="128" y="121" font-size="17">Adaptive reasoning</text></svg></a>
+  <div><div class="venue">ICLR · 2027</div>
+    <h3><a href="https://arxiv.org/abs/2611.24161">AVTR: Adaptive Multimodal Reasoning with Visual Imagination</a></h3>
+    <p>Xiaoqian Shen, Yunyang Xiong, Changsheng Zhao, Saksham Suri, <b>Chong Zhou</b>, et al.</p>
+    <p class="tldr"><span>TL;DR</span> AVTR learns when to revisit visual evidence, reason in words, or combine the two.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2611.24161">arXiv</a> <a href="https://arxiv.org/pdf/2611.24161">PDF</a> <a href="https://github.com/xiaoqian-shen/AVTR">Code</a> <a href="https://xiaoqian-shen.github.io/AVTR/">Project Page</a></div>
+  </div>
+</article>
+<article data-year="2026">
+  <a class="figure" href="./homepage_files/hd/interactiveworld.png" data-extra="./homepage_files/interactiveworld.jpg" data-label="Example" aria-label="View method figure for InteractiveWorld: A Verifiable Human-Centric Environment for Building Better Interactive MLLM Assistants"><svg viewBox="0 0 256 144" aria-hidden="true"><path d="M60 51h7a9 9 0 0 1 0 18h-7" fill="none" stroke="#315bd8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="45" width="32" height="32" rx="6" fill="#315bd8"/><path d="M43 35q6-5 0-10m10 10q6-5 0-10" fill="none" stroke="#008575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M89 58h24m-7 -7 7 7-7 7" fill="none" stroke="#315bd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="128" y="27" width="84" height="55" rx="12" fill="#c0d1fa"/><path d="M143 44h46m-46 11h30" fill="none" stroke="#315bd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="195" cy="72" r="17" fill="#008575"/><path d="M187 72l6 6 11-13" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="128" y="121" font-size="17">Guide a task</text></svg></a>
+  <div>
+    <div class="venue">Preprint · 2026</div>
+    <h3><a href="https://arxiv.org/abs/2610.33966">InteractiveWorld: A Verifiable Human-Centric Environment for Building Better Interactive MLLM Assistants</a></h3>
+    <p>Qinsi Wang, Wei Wen, <b>Chong Zhou</b>, Saksham Suri, Zechun Liu, Lemeng Wu, Hai Helen Li, Yiran Chen, Raghuraman Krishnamoorthi, Qi Qian.</p>
+    <p class="tldr"><span>TL;DR</span> InteractiveWorld simulates everyday tasks to test how well an AI assistant can guide someone through them.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2610.33966">arXiv</a> <a href="https://arxiv.org/pdf/2610.33966">PDF</a> <a href="https://github.com/facebookresearch/InteractiveWorld">Code</a> <a href="https://meta-interactiveworld.github.io/">Project Page</a></div>
+  </div>
+</article>
+<article data-year="2026">
+  <a class="figure" href="./homepage_files/rawvideo.png" aria-label="View method figure for Mid-Training Language Models on Raw Video"><svg viewBox="0 0 256 144" aria-hidden="true"><rect x="25" y="35" width="45" height="44" rx="4" fill="#dce6ff"/><circle cx="34" cy="67" r="7" fill="#315bd8"/><rect x="79" y="35" width="45" height="44" rx="4" fill="#dce6ff"/><circle cx="96" cy="60" r="7" fill="#315bd8"/><rect x="133" y="35" width="45" height="44" rx="4" fill="#dce6ff"/><circle cx="158" cy="53" r="7" fill="#315bd8"/><rect x="187" y="35" width="45" height="44" rx="5" fill="none" stroke="#008575" stroke-width="2" stroke-dasharray="5 4"/><text x="209" y="66" font-size="26">?</text><text x="128" y="121" font-size="17">Predict the next token</text></svg></a>
+  <div>
+    <div class="venue">Preprint · 2026</div>
+    <h3><a href="https://arxiv.org/abs/2610.11019">Mid-Training Language Models on Raw Video</a></h3>
+    <p>Jaedong Hwang, Xiaoqian Shen, Ernie Chang, Changsheng Zhao, <b>Chong Zhou</b>, Saksham Suri, Qi Qian, Zechun Liu, Lemeng Wu, Qinsi Wang, Raghuraman Krishnamoorthi, Wei Wen.</p>
+    <p class="tldr"><span>TL;DR</span> We train a language model to predict the next visual token in a video without using captions.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2610.11019">arXiv</a> <a href="https://arxiv.org/pdf/2610.11019">PDF</a> <a href="https://jd730.github.io/projects/RawVideoMidTraining/">Project Page</a></div>
+  </div>
+</article>
+<article data-year="2026">
+  <a class="figure" href="./homepage_files/hd/tempo.svg" data-extra="./homepage_files/hd/tempo-demo.mp4" data-label="4K demo" aria-label="View method figure for Small Vision-Language Models are Smart Compressors for Long Video Understanding"><svg viewBox="0 0 256 144" aria-hidden="true"><rect x="28" y="24" width="17" height="17" rx="3" fill="#c0d1fa"/><rect x="48" y="24" width="17" height="17" rx="3" fill="#315bd8"/><rect x="68" y="24" width="17" height="17" rx="3" fill="#315bd8"/><rect x="88" y="24" width="17" height="17" rx="3" fill="#c0d1fa"/><rect x="108" y="24" width="17" height="17" rx="3" fill="#c0d1fa"/><rect x="128" y="24" width="17" height="17" rx="3" fill="#008575"/><rect x="148" y="24" width="17" height="17" rx="3" fill="#c0d1fa"/><rect x="168" y="24" width="17" height="17" rx="3" fill="#c0d1fa"/><rect x="188" y="24" width="17" height="17" rx="3" fill="#315bd8"/><rect x="208" y="24" width="17" height="17" rx="3" fill="#c0d1fa"/><path d="M28 49l64 24m132-24-64 24" fill="none" stroke="#c0d1fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="85" y="68" width="19" height="19" rx="3" fill="#315bd8"/><rect x="107" y="68" width="19" height="19" rx="3" fill="#315bd8"/><rect x="129" y="68" width="19" height="19" rx="3" fill="#008575"/><rect x="151" y="68" width="19" height="19" rx="3" fill="#315bd8"/><text x="128" y="121" font-size="17">Keep relevant moments</text></svg></a>
+  <div>
+    <div class="venue">ECCV · 2026</div>
+    <h3><a href="https://arxiv.org/abs/2604.08120">Small Vision-Language Models are Smart Compressors for Long Video Understanding</a></h3>
+    <p>Junjie Fei, Jun Chen, Zechun Liu, Yunyang Xiong, <b>Chong Zhou</b>, et al.</p>
+    <p class="tldr"><span>TL;DR</span> Tempo uses a small vision-language model to compress long videos, keeping more detail in moments relevant to the question.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2604.08120">arXiv</a> <a href="https://github.com/FeiElysia/Tempo">Code</a> <a href="https://huggingface.co/spaces/Vision-CAIR/Tempo">Demo</a> <a href="https://feielysia.github.io/tempo-page/">Project Page</a></div>
+  </div>
+</article>
+<article data-year="2026">
+  <a class="figure" href="./homepage_files/hd/dtrpo.png" data-extra="./homepage_files/dtrpo_logo.gif" data-label="Animation" aria-label="View method figure for dTRPO: Trajectory Reduction in Policy Optimization of Diffusion Large Language Models"><svg viewBox="0 0 256 144" aria-hidden="true"><path d="M30 67L78 33L126 63L174 36L224 67" fill="none" stroke="#c0d1fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="67" r="6" fill="#315bd8"/><circle cx="78" cy="33" r="6" fill="#315bd8"/><circle cx="126" cy="63" r="6" fill="#315bd8"/><circle cx="174" cy="36" r="6" fill="#315bd8"/><circle cx="224" cy="67" r="6" fill="#315bd8"/><path d="M30 68Q128 109 224 68m-12-3 12 3-7 10" fill="none" stroke="#008575" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="128" y="121" font-size="17">Score in one pass</text></svg></a>
+  <div>
+    <div class="venue">ICML · 2026</div>
+    <h3><a href="https://arxiv.org/abs/2603.18806">dTRPO: Trajectory Reduction in Policy Optimization of Diffusion Large Language Models</a></h3>
+    <p>Wenxuan Zhang, Lemeng Wu, Changsheng Zhao, Ernie Chang, Mingchen Zhuge, Zechun Liu, Andy Su, Hanxian Huang, Jun Chen, <b>Chong Zhou</b>, et al.</p>
+    <p class="tldr"><span>TL;DR</span> dTRPO speeds up policy training by estimating the probability of an entire diffusion trajectory in one forward pass.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2603.18806">arXiv</a> <a href="https://github.com/facebookresearch/dllm_post_training">Code</a> <a href="https://wx-zhang.github.io/dtrpo-web/">Project Page</a></div>
+  </div>
+</article>
+<article data-year="2026">
+  <a class="figure" href="./homepage_files/hd/videoauto.png" data-extra="./homepage_files/video_auto_r1_logo.png" data-label="Overview" aria-label="View method figure for VideoAuto-R1: Video Auto Reasoning via Thinking Once, Answering Twice"><svg viewBox="0 0 256 144" aria-hidden="true"><path d="M98 57H112Q121 57 121 41T135 25H149M112 57Q121 57 121 73T135 89H149" fill="none" stroke="#315bd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="56" y="63" font-size="16">Confident?</text><text x="188" y="31" font-size="16">Answer</text><text x="188" y="94" font-size="16">Review</text><circle cx="149" cy="25" r="4" fill="#008575"/><circle cx="149" cy="89" r="4" fill="#315bd8"/><text x="128" y="121" font-size="17">Reason when needed</text></svg></a>
+  <div>
+    <div class="venue">CVPR · 2026</div>
+    <h3><a href="https://arxiv.org/abs/2601.05175">VideoAuto-R1: Video Auto Reasoning via Thinking Once, Answering Twice</a></h3>
+    <p>Shuming Liu, Mingchen Zhuge, Changsheng Zhao, Jun Chen, Lemeng Wu, Zechun Liu, Chenchen Zhu, Zhipeng Cai, <b>Chong Zhou</b>, et al.</p>
+    <p class="tldr"><span>TL;DR</span> VideoAuto-R1 answers first and uses its confidence in that answer to decide whether to reason further.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2601.05175">arXiv</a> <a href="https://github.com/IVUL-KAUST/VideoAuto-R1">Code</a> <a href="https://huggingface.co/spaces/sming256/VideoAuto-R1_Demo">Demo</a> <a href="https://ivul-kaust.github.io/projects/videoauto-r1/">Project Page</a></div>
+  </div>
+</article>
+<article data-year="2025">
+  <a class="figure" href="./homepage_files/hd/phreg.png" data-extra="./homepage_files/distill_register_logo.png" data-label="Detail" aria-label="View method figure for Vision Transformers with Self-Distilled Registers"><svg viewBox="0 0 256 144" aria-hidden="true"><rect x="21" y="25" width="14" height="14" rx="3" fill="#c0d1fa"/><rect x="38" y="25" width="14" height="14" rx="3" fill="#799af0"/><rect x="55" y="25" width="14" height="14" rx="3" fill="#315bd8"/><rect x="72" y="25" width="14" height="14" rx="3" fill="#ed8357"/><rect x="21" y="42" width="14" height="14" rx="3" fill="#799af0"/><rect x="38" y="42" width="14" height="14" rx="3" fill="#315bd8"/><rect x="55" y="42" width="14" height="14" rx="3" fill="#c0d1fa"/><rect x="72" y="42" width="14" height="14" rx="3" fill="#799af0"/><rect x="21" y="59" width="14" height="14" rx="3" fill="#315bd8"/><rect x="38" y="59" width="14" height="14" rx="3" fill="#c0d1fa"/><rect x="55" y="59" width="14" height="14" rx="3" fill="#799af0"/><rect x="72" y="59" width="14" height="14" rx="3" fill="#315bd8"/><rect x="21" y="76" width="14" height="14" rx="3" fill="#ed8357"/><rect x="38" y="76" width="14" height="14" rx="3" fill="#799af0"/><rect x="55" y="76" width="14" height="14" rx="3" fill="#315bd8"/><rect x="72" y="76" width="14" height="14" rx="3" fill="#c0d1fa"/><path d="M102 57h24m-7 -7 7 7-7 7" fill="none" stroke="#315bd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="144" y="25" width="14" height="14" rx="3" fill="#c0d1fa"/><rect x="161" y="25" width="14" height="14" rx="3" fill="#799af0"/><rect x="178" y="25" width="14" height="14" rx="3" fill="#315bd8"/><rect x="195" y="25" width="14" height="14" rx="3" fill="#c0d1fa"/><rect x="144" y="42" width="14" height="14" rx="3" fill="#799af0"/><rect x="161" y="42" width="14" height="14" rx="3" fill="#315bd8"/><rect x="178" y="42" width="14" height="14" rx="3" fill="#c0d1fa"/><rect x="195" y="42" width="14" height="14" rx="3" fill="#799af0"/><rect x="144" y="59" width="14" height="14" rx="3" fill="#315bd8"/><rect x="161" y="59" width="14" height="14" rx="3" fill="#c0d1fa"/><rect x="178" y="59" width="14" height="14" rx="3" fill="#799af0"/><rect x="195" y="59" width="14" height="14" rx="3" fill="#315bd8"/><rect x="144" y="76" width="14" height="14" rx="3" fill="#c0d1fa"/><rect x="161" y="76" width="14" height="14" rx="3" fill="#799af0"/><rect x="178" y="76" width="14" height="14" rx="3" fill="#315bd8"/><rect x="195" y="76" width="14" height="14" rx="3" fill="#c0d1fa"/><rect x="219" y="40" width="14" height="14" rx="4" fill="#ed8357"/><rect x="219" y="58" width="14" height="14" rx="4" fill="#ed8357"/><text x="128" y="121" font-size="17">Isolate visual artifacts</text></svg></a>
+  <div>
+    <div class="venue">NeurIPS · 2025 · Spotlight</div>
+    <h3><a href="https://arxiv.org/abs/2505.21501">Vision Transformers with Self-Distilled Registers</a></h3>
+    <p>Yinjie Chen*, Zipeng Yan*, <b>Chong Zhou</b>, Bo Dai, Andrew F. Luo. (*equal contribution)</p>
+    <p class="tldr"><span>TL;DR</span> We teach a pretrained vision transformer to collect visual artifacts in extra tokens, improving segmentation and depth estimation without new labels.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2505.21501">arXiv</a> <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/c8e5ccdcd98d1152361076180d85d384-Abstract-Conference.html">Proceedings</a> <a href="https://github.com/0raiser0/PH-Reg">Code</a></div>
+  </div>
+</article>
+<article data-year="2025">
+  <a class="figure" href="./homepage_files/hd/edgetam.png" data-extra="./homepage_files/edgetam_logo.gif" data-label="Demo" aria-label="View method figure for EdgeTAM: On-Device Track Anything Model"><svg viewBox="0 0 256 144" aria-hidden="true"><rect x="27" y="27" width="60" height="59" rx="7" fill="#d5e1ff"/><path d="M33 77h48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="95" y="27" width="60" height="59" rx="7" fill="#d5e1ff"/><path d="M101 77h48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="60" r="11" fill="#008575"/><circle cx="125" cy="48" r="11" fill="#008575"/><rect x="173" y="13" width="50" height="84" rx="9" fill="#172946"/><rect x="176" y="16" width="44" height="78" rx="7" fill="white"/><rect x="191" y="19" width="14" height="3" rx="4" fill="#172946"/><circle cx="207" cy="56" r="11" fill="#008575"/><path d="M43 60L125 48L207 56" fill="none" stroke="#008575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="60" r="3" fill="white"/><circle cx="125" cy="48" r="3" fill="white"/><circle cx="207" cy="56" r="3" fill="white"/><text x="128" y="121" font-size="17">Track on a phone</text></svg></a>
+  <div>
+    <div class="venue">CVPR · 2025</div>
+    <h3><a href="https://arxiv.org/abs/2501.07256">EdgeTAM: On-Device Track Anything Model</a></h3>
+    <p><b>Chong Zhou</b>, Chenchen Zhu, Yunyang Xiong, Bo Dai, Chen Change Loy, Vikas Chandra, Bilge Soran, et al.</p>
+    <p class="tldr"><span>TL;DR</span> EdgeTAM compresses memories of past frames while preserving spatial detail, so SAM 2 can track objects on a phone.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2501.07256">arXiv</a> <a href="https://github.com/facebookresearch/EdgeTAM">Code</a> <a href="https://huggingface.co/spaces/facebook/EdgeTAM">Demo</a></div>
+  </div>
+</article>
+<article data-year="2025">
+  <a class="figure" href="./homepage_files/hd/efficienttam.png" data-extra="./homepage_files/efficienttam_logo.gif" data-label="Demo" aria-label="View method figure for Efficient Track Anything"><svg viewBox="0 0 256 144" aria-hidden="true"><rect x="29" y="27" width="60" height="59" rx="7" fill="#d5e1ff"/><path d="M35 77h48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="45" cy="35" r="7" fill="#008575"/><path d="M45 48v15m-11-4 4-10h14l4 10m-17 18 6-14 6 14" fill="none" stroke="#008575" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="98" y="27" width="60" height="59" rx="7" fill="#d5e1ff"/><path d="M104 77h48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="128" cy="35" r="7" fill="#008575"/><path d="M128 48v15m-11-4 4-10h14l4 10m-17 18 6-14 6 14" fill="none" stroke="#008575" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="167" y="27" width="60" height="59" rx="7" fill="#d5e1ff"/><path d="M173 77h48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="211" cy="35" r="7" fill="#008575"/><path d="M211 48v15m-11-4 4-10h14l4 10m-17 18 6-14 6 14" fill="none" stroke="#008575" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 46h10m-18 10h16m-9 10h11" fill="none" stroke="#315bd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="128" y="121" font-size="17">Lightweight tracking</text></svg></a>
+  <div>
+    <div class="venue">ICCV · 2025</div>
+    <h3><a href="https://arxiv.org/abs/2411.18933">Efficient Track Anything</a></h3>
+    <p>Yunyang Xiong, <b>Chong Zhou</b>, Raghuraman Krishnamoorthi, Bilge Soran, Vikas Chandra, et al.</p>
+    <p class="tldr"><span>TL;DR</span> EfficientTAM pairs a lightweight vision transformer with a smaller memory module to track objects across video frames faster.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2411.18933">arXiv</a> <a href="https://yformer.github.io/efficient-track-anything/">Project Page</a> <a href="https://github.com/yformer/EfficientTAM">Code</a> <a href=https://www.youtube.com/watch?v=SsuDcx4ZiVQ">Video</a></div>
+  </div>
+</article>
+<article data-year="2025">
+  <a class="figure" href="./homepage_files/hd/edgesam.png" data-extra="./homepage_files/edgesam_logo.jpeg" data-label="Example" aria-label="View method figure for EdgeSAM: Prompt-In-the-Loop Distillation for On-Device Deployment of SAM"><svg viewBox="0 0 256 144" aria-hidden="true"><rect x="48" y="13" width="50" height="84" rx="9" fill="#172946"/><rect x="51" y="16" width="44" height="78" rx="7" fill="white"/><rect x="66" y="19" width="14" height="3" rx="4" fill="#172946"/><path d="M83 50h7a9 9 0 0 1 0 18h-7" fill="none" stroke="#c0d1fa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="55" y="44" width="32" height="32" rx="6" fill="#c0d1fa"/><circle cx="70" cy="56" r="7" fill="white"/><circle cx="70" cy="56" r="4" fill="#ea5726"/><path d="M116 55h24m-7 -7 7 7-7 7" fill="none" stroke="#315bd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="157" y="13" width="50" height="84" rx="9" fill="#172946"/><rect x="160" y="16" width="44" height="78" rx="7" fill="white"/><rect x="175" y="19" width="14" height="3" rx="4" fill="#172946"/><path d="M192 50h7a9 9 0 0 1 0 18h-7" fill="none" stroke="#008575" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="164" y="44" width="32" height="32" rx="6" fill="#008575"/><circle cx="179" cy="56" r="7" fill="white"/><circle cx="179" cy="56" r="4" fill="#ea5726"/><text x="128" y="121" font-size="17">Tap to segment</text></svg></a>
+  <div>
+    <div class="venue">IJCV · 2025</div>
+    <h3><a href="https://arxiv.org/abs/2312.06660">EdgeSAM: Prompt-In-the-Loop Distillation for On-Device Deployment of SAM</a></h3>
+    <p><b>Chong Zhou</b>, Xiangtai Li, Chen Change Loy*, Bo Dai. (*corresponding author)</p>
+    <p class="tldr"><span>TL;DR</span> EdgeSAM uses interactive prompts during training to teach a compact convolutional network to segment objects like SAM on mobile devices.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2312.06660">arXiv</a> <a href="https://mmlab-ntu.github.io/project/edgesam/">Project Page</a> <a href="https://github.com/chongzhou96/EdgeSAM">Code</a> <a href="https://huggingface.co/spaces/chongzhou/EdgeSAM">Demo</a> <a href="https://www.youtube.com/watch?v=YYsEQ2vleiE">Video</a></div>
+  </div>
+</article>
+<article data-year="2024">
+  <a class="figure" href="./homepage_files/hd/ovsam.png" data-extra="./homepage_files/ovsam_logo.png" data-label="Example" aria-label="View method figure for Open-Vocabulary SAM: Segment and Recognize Twenty-thousand Classes Interactively"><svg viewBox="0 0 256 144" aria-hidden="true"><rect x="27" y="22" width="82" height="69" rx="9" fill="#dbe6ff"/><path d="M74 47h7a9 9 0 0 1 0 18h-7" fill="none" stroke="#008575" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="46" y="41" width="32" height="32" rx="6" fill="#008575"/><circle cx="60" cy="52" r="7" fill="white"/><circle cx="60" cy="52" r="4" fill="#ea5726"/><path d="M83 48l28-12h27" fill="none" stroke="#315bd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="136" y="20" width="77" height="34" rx="9" fill="#315bd8"/><g fill="white"><text x="174" y="43" font-size="18">Mug</text></g><text x="128" y="121" font-size="17">Segment and name</text></svg></a>
+  <div>
+    <div class="venue">ECCV · 2024</div>
+    <h3><a href="https://arxiv.org/abs/2401.02955">Open-Vocabulary SAM: Segment and Recognize Twenty-thousand Classes Interactively</a></h3>
+    <p>Haobo Yuan, Xiangtai Li, <b>Chong Zhou</b>, Yining Li, Kai Chen, Chen Change Loy.</p>
+    <p class="tldr"><span>TL;DR</span> Open-Vocabulary SAM combines SAM and CLIP to outline an object you point to and identify it across 20,000 categories.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2401.02955">arXiv</a> <a href="https://www.mmlab-ntu.com/project/ovsam/">Project Page</a> <a href="https://github.com/HarborYuan/ovsam">Code</a></div>
+  </div>
+</article>
+<article data-year="2023">
+  <a class="figure" href="./homepage_files/hd/dynamic-conv.png" data-extra="./homepage_files/unify_logo.png" data-label="Attention" aria-label="View method figure for Interpret Vision Transformers as ConvNets with Dynamic Convolutions"><svg viewBox="0 0 256 144" aria-hidden="true"><path d="M29 31L29 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 31L51 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 31L73 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 31L95 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 31L29 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 31L51 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 31L73 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 31L95 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M73 31L29 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M73 31L51 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M73 31L73 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M73 31L95 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M95 31L29 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M95 31L51 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M95 31L73 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M95 31L95 81" fill="none" stroke="#c0d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="31" r="6" fill="#315bd8"/><circle cx="29" cy="81" r="6" fill="#315bd8"/><circle cx="51" cy="31" r="6" fill="#315bd8"/><circle cx="51" cy="81" r="6" fill="#315bd8"/><circle cx="73" cy="31" r="6" fill="#315bd8"/><circle cx="73" cy="81" r="6" fill="#315bd8"/><circle cx="95" cy="31" r="6" fill="#315bd8"/><circle cx="95" cy="81" r="6" fill="#315bd8"/><text x="126" y="65" font-size="28">=</text><rect x="161" y="26" width="18" height="18" rx="4" fill="#c0d1fa"/><rect x="182" y="26" width="18" height="18" rx="4" fill="#315bd8"/><rect x="203" y="26" width="18" height="18" rx="4" fill="#c0d1fa"/><rect x="161" y="47" width="18" height="18" rx="4" fill="#008575"/><rect x="182" y="47" width="18" height="18" rx="4" fill="#315bd8"/><rect x="203" y="47" width="18" height="18" rx="4" fill="#008575"/><rect x="161" y="68" width="18" height="18" rx="4" fill="#315bd8"/><rect x="182" y="68" width="18" height="18" rx="4" fill="#c0d1fa"/><rect x="203" y="68" width="18" height="18" rx="4" fill="#c0d1fa"/><text x="128" y="121" font-size="17">Dynamic convolution</text></svg></a>
+  <div>
+    <div class="venue">Preprint · 2023</div>
+    <h3><a href="https://arxiv.org/abs/2309.10713">Interpret Vision Transformers as ConvNets with Dynamic Convolutions</a></h3>
+    <p><b>Chong Zhou</b>, Chen Change Loy, Bo Dai.</p>
+    <p class="tldr"><span>TL;DR</span> We show that visual self-attention can be written as a convolution whose filters change with the input image.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2309.10713">arXiv</a></div>
+  </div>
+</article>
+<article data-year="2023">
+  <a class="figure" href="./homepage_files/hd/rubik-layer.png" data-extra="./homepage_files/hd/rubik.png" data-label="Receptive field" aria-label="View method figure for Rubik's Cube: High-Order Channel Interactions with a Hierarchical Receptive Field"><svg viewBox="0 0 256 144" aria-hidden="true"><rect x="32" y="25" width="18" height="18" rx="3" fill="#315bd8"/><rect x="53" y="25" width="18" height="18" rx="3" fill="#315bd8"/><rect x="74" y="25" width="18" height="18" rx="3" fill="#315bd8"/><rect x="32" y="48" width="18" height="18" rx="3" fill="#008575"/><rect x="53" y="48" width="18" height="18" rx="3" fill="#008575"/><rect x="74" y="48" width="18" height="18" rx="3" fill="#008575"/><rect x="32" y="71" width="18" height="18" rx="3" fill="#c0d1fa"/><rect x="53" y="71" width="18" height="18" rx="3" fill="#c0d1fa"/><rect x="74" y="71" width="18" height="18" rx="3" fill="#c0d1fa"/><path d="M107 57h24m-7 -7 7 7-7 7" fill="none" stroke="#315bd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="138" y="25" width="18" height="18" rx="3" fill="#315bd8"/><rect x="159" y="25" width="18" height="18" rx="3" fill="#315bd8"/><rect x="180" y="25" width="18" height="18" rx="3" fill="#315bd8"/><rect x="152" y="48" width="18" height="18" rx="3" fill="#008575"/><rect x="173" y="48" width="18" height="18" rx="3" fill="#008575"/><rect x="194" y="48" width="18" height="18" rx="3" fill="#008575"/><rect x="166" y="71" width="18" height="18" rx="3" fill="#c0d1fa"/><rect x="187" y="71" width="18" height="18" rx="3" fill="#c0d1fa"/><rect x="208" y="71" width="18" height="18" rx="3" fill="#c0d1fa"/><text x="128" y="121" font-size="17">Shift feature channels</text></svg></a>
+  <div>
+    <div class="venue">NeurIPS · 2023</div>
+    <h3><a href="https://openreview.net/pdf?id=hOOOvOMok5">Rubik's Cube: High-Order Channel Interactions with a Hierarchical Receptive Field</a></h3>
+    <p>Naishan Zheng, Man Zhou, <b>Chong Zhou</b>, Chen Change Loy.</p>
+    <p class="tldr"><span>TL;DR</span> Rubik’s Cube shifts groups of feature channels in different directions so an image restoration model can combine details from multiple scales.</p>
+    <div class="links"><a href="https://openreview.net/pdf?id=hOOOvOMok5">PDF</a> <a href="https://github.com/zheng980629/RubikCube">Code</a></div>
+  </div>
+</article>
+<article data-year="2022">
+  <a class="figure" href="./homepage_files/hd/maskclip.png" data-extra="./homepage_files/maskclip_logo.jpg" data-label="Example" aria-label="View method figure for Extract Free Dense Labels from CLIP"><svg viewBox="0 0 256 144" aria-hidden="true"><rect x="27" y="27" width="80" height="57" rx="4" fill="#c0d1fa"/><circle cx="87" cy="42" r="9" fill="#ffbd5c"/><path d="M27 84l25-38 25 38Z" fill="#6177a2"/><path d="M56 84l25-38 25 38Z" fill="#435477"/><path d="M115 56h24m-7 -7 7 7-7 7" fill="none" stroke="#315bd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="147" y="27" width="80" height="57" rx="4" fill="#92dbed"/><circle cx="207" cy="42" r="9" fill="#fa8c52"/><path d="M147 84l25-38 25 38Z" fill="#008575"/><path d="M176 84l25-38 25 38Z" fill="#008575"/><text x="128" y="121" font-size="17">Label every pixel</text></svg></a>
+  <div>
+    <div class="venue">ECCV · 2022 · Oral</div>
+    <h3><a href="https://arxiv.org/abs/2112.01071">Extract Free Dense Labels from CLIP</a></h3>
+    <p><b>Chong Zhou</b>, Chen Change Loy, Bo Dai.</p>
+    <p class="tldr"><span>TL;DR</span> MaskCLIP turns an image classifier into a pixel-level labeler without fine-tuning or annotated masks.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2112.01071">arXiv</a> <a href="https://www.mmlab-ntu.com/project/maskclip/index.html">Project Page</a> <a href="https://github.com/chongzhou96/MaskCLIP">Code</a></div>
+  </div>
+</article>
+<article data-year="2022">
+  <a class="figure" href="./homepage_files/hd/pacnet.png" data-extra="./homepage_files/pacnet_logo.png" data-label="Detail" aria-label="View method figure for PAC-Net: Highlight Your Video via History Preference Modeling"><svg viewBox="0 0 256 144" aria-hidden="true"><circle cx="36" cy="31" r="7" fill="#315bd8"/><path d="M25 46q11-13 22 0" fill="none" stroke="#315bd8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="28" width="19" height="19" rx="3" fill="#dae3f6"/><rect x="80" y="28" width="19" height="19" rx="3" fill="#315bd8"/><rect x="102" y="28" width="19" height="19" rx="3" fill="#315bd8"/><rect x="124" y="28" width="19" height="19" rx="3" fill="#dae3f6"/><rect x="146" y="28" width="19" height="19" rx="3" fill="#dae3f6"/><rect x="168" y="28" width="19" height="19" rx="3" fill="#315bd8"/><rect x="190" y="28" width="19" height="19" rx="3" fill="#dae3f6"/><rect x="212" y="28" width="19" height="19" rx="3" fill="#dae3f6"/><circle cx="36" cy="72" r="7" fill="#008575"/><path d="M25 87q11-13 22 0" fill="none" stroke="#008575" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="69" width="19" height="19" rx="3" fill="#dae3f6"/><rect x="80" y="69" width="19" height="19" rx="3" fill="#dae3f6"/><rect x="102" y="69" width="19" height="19" rx="3" fill="#dae3f6"/><rect x="124" y="69" width="19" height="19" rx="3" fill="#008575"/><rect x="146" y="69" width="19" height="19" rx="3" fill="#dae3f6"/><rect x="168" y="69" width="19" height="19" rx="3" fill="#dae3f6"/><rect x="190" y="69" width="19" height="19" rx="3" fill="#008575"/><rect x="212" y="69" width="19" height="19" rx="3" fill="#008575"/><text x="128" y="121" font-size="17">Personalized highlights</text></svg></a>
+  <div>
+    <div class="venue">ECCV · 2022</div>
+    <h3><a href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136940602.pdf">PAC-Net: Highlight Your Video via History Preference Modeling</a></h3>
+    <p>Hang Wang, Penghao Zhou, <b>Chong Zhou</b>, Zhao Zhang, Xing Sun.</p>
+    <p class="tldr"><span>TL;DR</span> PAC-Net learns from a viewer’s past highlight selections to predict which moments they’ll find interesting in a new video.</p>
+    <div class="links"><a href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136940602.pdf">PDF</a></div>
+  </div>
+</article>
+<article data-year="2020">
+  <a class="figure" href="./homepage_files/hd/noh.png" data-extra="./homepage_files/noh_logo.png" data-label="Example" aria-label="View method figure for NOH-NMS: Improving Pedestrian Detection by Nearby Objects Hallucination"><svg viewBox="0 0 256 144" aria-hidden="true"><circle cx="81" cy="32" r="7" fill="#315bd8"/><path d="M81 45v15m-11-4 4-10h14l4 10m-17 18 6-14 6 14" fill="none" stroke="#315bd8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M65 22h32v58h-32Z" fill="none" stroke="#315bd8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108" cy="44" r="7" fill="#008575"/><path d="M108 57v15m-11-4 4-10h14l4 10m-17 18 6-14 6 14" fill="none" stroke="#008575" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 34h32v58h-32Z" fill="none" stroke="#008575" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="145" cy="30" r="7" fill="#315bd8"/><path d="M145 43v15m-11-4 4-10h14l4 10m-17 18 6-14 6 14" fill="none" stroke="#315bd8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M129 20h32v58h-32Z" fill="none" stroke="#315bd8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="172" cy="41" r="7" fill="#008575"/><path d="M172 54v15m-11-4 4-10h14l4 10m-17 18 6-14 6 14" fill="none" stroke="#008575" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 31h32v58h-32Z" fill="none" stroke="#008575" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="128" y="121" font-size="17">Detect in crowds</text></svg></a>
+  <div>
+    <div class="venue">ACM MM · 2020</div>
+    <h3><a href="https://arxiv.org/abs/2007.13376">NOH-NMS: Improving Pedestrian Detection by Nearby Objects Hallucination</a></h3>
+    <p>Penghao Zhou, <b>Chong Zhou</b>, Pai Peng, Junlong Du, Xing Sun, Xiaowei Guo, Feiyue Huang.</p><p>First Place, <a href="http://competition.baai.ac.cn/c/34/rank/timeline/68?sourceType=public">CrowdHuman Challenge, 2020</a></p>
+    <p class="tldr"><span>TL;DR</span> NOH-NMS predicts where nearby pedestrians are likely to stand so it can keep overlapping detections of different people in a crowd.</p>
+    <div class="links"><a href="https://arxiv.org/abs/2007.13376">arXiv</a> <a href="https://github.com/TencentYoutuResearch/PedestrianDetection-NohNMS">Code</a></div>
+  </div>
+</article>
+<article data-year="2020">
+  <a class="figure" href="./homepage_files/hd/yolact-architecture.png" data-extra="./homepage_files/hd/yolact-rescoring.png" data-label="Mask re-scoring" data-chart="./homepage_files/hd/yolact-plus.png" aria-label="View method figure for YOLACT++: Better Real-time Instance Segmentation"><svg viewBox="0 0 256 144" aria-hidden="true"><rect x="37" y="24" width="76" height="63" rx="4" fill="#dce6ff"/><circle cx="75" cy="45" r="10" fill="#315bd8"/><rect x="58" y="57" width="34" height="23" rx="10" fill="#315bd8"/><rect x="41" y="91" width="27" height="5" rx="4" fill="#ed8357"/><rect x="143" y="24" width="76" height="63" rx="4" fill="#dce6ff"/><circle cx="181" cy="45" r="10" fill="#315bd8"/><rect x="164" y="57" width="34" height="23" rx="10" fill="#315bd8"/><rect x="147" y="91" width="68" height="5" rx="4" fill="#008575"/><rect x="46" y="39" width="19" height="26" rx="4" fill="#315bd8"/><rect x="75" y="62" width="21" height="19" rx="4" fill="#dce6ff"/><text x="128" y="121" font-size="17">Score mask quality</text></svg></a>
+  <div>
+    <div class="venue">TPAMI · 2020</div>
+    <h3><a href="https://arxiv.org/abs/1912.06218">YOLACT++: Better Real-time Instance Segmentation</a></h3>
+    <p>Daniel Bolya*, <b>Chong Zhou*</b>, Fanyi Xiao, Yong Jae Lee. (*equal contribution)</p>
+    <p class="tldr"><span>TL;DR</span> YOLACT++ improves mask accuracy with deformable convolutions, better detection anchors, and a fast way to score mask quality.</p>
+    <div class="links"><a href="https://arxiv.org/abs/1912.06218">arXiv</a> <a href="https://github.com/dbolya/yolact">Code</a></div>
+  </div>
+</article>
+<article data-year="2019">
+  <a class="figure" href="./homepage_files/hd/yolact-architecture.png" data-extra="./homepage_files/yolact_logo.png" data-label="Example" aria-label="View method figure for YOLACT: Real-time Instance Segmentation"><svg viewBox="0 0 256 144" aria-hidden="true"><rect x="32" y="22" width="106" height="71" rx="8" fill="#c0d1fa"/><circle cx="65" cy="40" r="7" fill="#315bd8"/><path d="M65 53v15m-11-4 4-10h14l4 10m-17 18 6-14 6 14" fill="none" stroke="#315bd8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="101" cy="34" r="7" fill="#008575"/><path d="M101 47v15m-11-4 4-10h14l4 10m-17 18 6-14 6 14" fill="none" stroke="#008575" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 26V18m-7 0h14M203 35l6-6" fill="none" stroke="#315bd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="184" cy="58" r="30" fill="#315bd8"/><circle cx="184" cy="58" r="26" fill="white"/><path d="M184 40v18l13 6" fill="none" stroke="#008575" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="128" y="121" font-size="17">Real-time masks</text></svg></a>
+  <div>
+    <div class="venue">ICCV · 2019 · Oral</div>
+    <h3><a href="https://arxiv.org/abs/1904.02689">YOLACT: Real-time Instance Segmentation</a></h3>
+    <p>Daniel Bolya, <b>Chong Zhou</b>, Fanyi Xiao, Yong Jae Lee.</p><p>Most Innovative Award, <a href="http://cocodataset.org/workshop/coco-mapillary-iccv-2019.html">COCO Object Detection Challenge, 2019</a></p>
+    <p class="tldr"><span>TL;DR</span> YOLACT segments objects in real time by combining a shared set of mask templates with weights predicted for each object.</p>
+    <div class="links"><a href="https://arxiv.org/abs/1904.02689">arXiv</a> <a href="https://github.com/dbolya/yolact">Code</a></div>
+  </div>
+</article>
 
-    <div class="container">
-		<h2>Experiences</h2>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/meta_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                    Research Scientist @ Meta
-                </strong>
-                <br>
-                <br>
-                <em> Apr 2025 - Now </em>
-                <br>
-            </p>
-        </div>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/meta_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                    Research Scientist Intern @ Meta
-                </strong>
-                <br>
-                <br>
-                <em> July 2024 - Dec 2024 </em>
-                <br>
-            </p>
-        </div>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/shanghai_logo.png" class="publogo" width="200 px">
-            <p>
-                <strong>
-                   Research Intern @ Shanghai AI Laboratory
-                </strong>
-                <br>
-                <br>
-                <em> Jan 2024 - June 2024 </em>
-                <br>
-            </p>
-        </div>
-        <br>
-        <br>
-        <div class="publication">
-            <img src="./homepage_files/tencent_logo.jpg" class="publogo" width="200 px">
-            <p>
-                <strong>
-                   Research Intern @ Tencent Youtu Lab
-                </strong>
-                <br>
-                <br>
-                <em> Apr 2020 - May 2021 </em>
-                <br>
-            </p>
-        </div>
-        <br>
-        <br>
-        <br>
-        <br>
+</section>
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="job"><strong>Meta</strong><span>Senior Research Scientist</span><span>Apr 2025 – Present</span></div>
+<div class="job"><strong>Meta</strong><span>Research Scientist Intern</span><span>July 2024 – Dec 2024</span></div>
+<div class="job"><strong>Shanghai AI Laboratory</strong><span>Research Intern</span><span>Jan 2024 – June 2024</span></div>
+<div class="job"><strong>Tencent Youtu Lab</strong><span>Research Intern</span><span>Apr 2020 – May 2021</span></div>
 
-    </div>
-
-</body></html>
+</section>
+<section id="education">
+  <h2>Education</h2>
+  <p class="education">I completed my Ph.D. at <a href="https://www.mmlab-ntu.com/">MMLab@NTU</a> advised by Prof. <a href="https://www.mmlab-ntu.com/person/ccloy/">Chen Change Loy</a> and Prof. <a href="https://daibo.info/">Bo Dai</a> (2021-2025). I earned my master’s degree at <a href="https://www.ucdavis.edu/">UC Davis</a> advised by Prof. <a href="https://web.cs.ucdavis.edu/~yjlee/">Yong Jae Lee</a> (2018-2020), and my bachelor’s degree at <a href="https://en.nankai.edu.cn/">Nankai University</a> advised by Prof. <a href="https://mmcheng.net/cmm/">Ming-Ming Cheng</a> (2014-2018).</p>
+</section>
+</main>
+<footer>Chong Zhou · 周冲 <a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Original paper figure">
+  <form method="dialog"><a target="_blank" rel="noopener">Original ↗</a>
+    <button type="button" id="zoom" hidden>Actual size</button>
+    <button autofocus>Close</button>
+  </form>
+  <div id="architectures" hidden>
+    <button type="button">Method</button>
+    <button type="button"></button>
+    <button type="button" hidden>Benchmark</button>
+  </div>
+  <div class="viewport">
+    <img alt="">
+    <video controls playsinline muted preload="none" hidden></video>
+  </div>
+</dialog>
+<script>
+const viewer = document.querySelector('dialog');
+const image = viewer.querySelector('img');
+const video = viewer.querySelector('video');
+function stopVideo() {
+  if (video.hidden) return;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  video.hidden = true;
+}
+const viewport = viewer.querySelector('.viewport');
+const zoom = viewer.querySelector('#zoom');
+const architectures = viewer.querySelector('#architectures');
+function showFigure(url, label) {
+  viewer.classList.remove('zoomed', 'can-zoom');
+  zoom.hidden = true;
+  stopVideo();
+  viewer.querySelector('a').href = url;
+  image.hidden = url.endsWith('.mp4');
+  if (image.hidden) {
+    image.removeAttribute('src');
+    video.hidden = false;
+    video.setAttribute('aria-label', label);
+    video.src = url;
+    video.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+  } else {
+    image.alt = label;
+    image.src = url;
+  }
+}
+for (const button of architectures.children) {
+  button.addEventListener('click', () => {
+    for (const item of architectures.children) item.setAttribute('aria-pressed', item === button);
+    showFigure(button.dataset.src, architectures.dataset.paper + ' — ' + button.textContent);
+  });
+}
+function fitFigure() {
+  if (image.hidden) return;
+  viewer.classList.remove('zoomed');
+  zoom.textContent = 'Actual size';
+  viewport.scrollTo(0, 0);
+  const canZoom = image.naturalWidth > image.clientWidth + 1;
+  viewer.classList.toggle('can-zoom', canZoom);
+  zoom.hidden = !canZoom;
+}
+function toggleZoom(event) {
+  if (zoom.hidden) return;
+  if (viewer.classList.contains('zoomed')) return fitFigure();
+  const rect = image.getBoundingClientRect();
+  const x = event.target === image ? (event.clientX - rect.left) / rect.width : 0.5;
+  const y = event.target === image ? (event.clientY - rect.top) / rect.height : 0.5;
+  viewer.classList.add('zoomed');
+  zoom.textContent = 'Fit';
+  viewport.scrollTo(x * image.naturalWidth - viewport.clientWidth / 2,
+                    y * image.naturalHeight - viewport.clientHeight / 2);
+}
+zoom.addEventListener('click', toggleZoom);
+image.addEventListener('click', toggleZoom);
+image.addEventListener('load', fitFigure);
+window.addEventListener('resize', () => { if (viewer.open) fitFigure(); });
+for (const link of document.querySelectorAll('.figure')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
+    event.preventDefault();
+    architectures.hidden = !link.dataset.extra;
+    const title = link.closest('article').querySelector('h3').textContent;
+    if (architectures.hidden) {
+      showFigure(link.href, title);
+    } else {
+      const [method, extra, chart] = architectures.children;
+      method.dataset.src = link.href;
+      method.textContent = link.dataset.chart ? 'YOLACT architecture' : 'Method';
+      extra.dataset.src = link.dataset.extra;
+      extra.textContent = link.dataset.label;
+      chart.hidden = !link.dataset.chart;
+      if (!chart.hidden) chart.dataset.src = link.dataset.chart;
+      architectures.dataset.paper = title;
+      method.click();
+    }
+    viewer.showModal();
+  });
+}
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close();
+});
+viewer.addEventListener('close', () => {
+  stopVideo();
+  image.removeAttribute('src');
+});
+const filter = document.querySelector('select');
+const papers = [...document.querySelectorAll('article')];
+for (const year of new Set(papers.map(paper => paper.dataset.year))) {
+  filter.add(new Option(year, year));
+}
+filter.hidden = false;
+filter.addEventListener('change', () => {
+  for (const paper of papers) paper.hidden = !!filter.value && paper.dataset.year !== filter.value;
+});
+</script>
+</body>
+</html>
